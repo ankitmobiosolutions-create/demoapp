@@ -233,7 +233,7 @@ class _TaskHomePageState extends State<TaskHomePage> {
         action: SnackBarAction(
           label: 'Undo',
           onPressed: () {
-            setState(() => _tasks.insert(index.clamp(0, _tasks.length), task));
+            setState(() => _tasks.insert(index.clamp(0, _tasks.length).toInt(), task));
             _saveTasks();
           },
         ),
