@@ -1,62 +1,48 @@
-# Flutter Task Manager
+# Market
 
-A fully structured Flutter application for Android, iOS and Web using Material 3.
+Browse DummyJSON products on Android, iOS or web. Scroll for more, pull down
+to refresh, or open a card for details. The moon/sun control switches themes.
+The checklist opens the existing offline task manager with its saved tasks.
 
-## Features
+## Setup
 
-- Add, edit and delete tasks
-- Toggle completion and undo task deletion
-- Filter tasks (all / active / completed)
-- Completion progress dashboard
-- Dark and light themes
-- Offline on-device persistence via shared_preferences
+Use current stable Flutter with Dart 3.9 or later. Run `flutter doctor`.
+For Android install Android Studio and the Android SDK, accept the licenses
+and start an emulator or connect a device. For iOS use macOS, Xcode and
+CocoaPods with a simulator or a signed device. Chrome is sufficient for web.
 
-## Requirements
-
-- Flutter SDK with Dart 3.3 or later
-- Android Studio + Android SDK for Android, or
-- Xcode + CocoaPods on macOS for iOS, or
-- Chrome for Flutter Web
-
-## First-time local run (after merging the PR)
-
-```bash
-git clone https://github.com/ankitmobiosolutions-create/demoapp.git
+```sh
+git clone --branch feture1 https://github.com/ankitmobiosolutions-create/demoapp.git
 cd demoapp
 flutter pub get
 flutter run
 ```
 
-Select your preferred device when prompted. For web use `flutter run -d chrome`.
+Choose a device when prompted or use `flutter run -d chrome`. No API key
+or platform regeneration is required. Products need internet access.
+Images use CachedNetworkImage with disk caching on mobile. Web caching
+depends on the browser.
 
-## After future changes
+## Architecture
 
-```bash
-git pull origin main
-flutter pub get
-flutter run
-```
+- `lib/core` contains routing, themes, layout constants and the Dio client.
+- `lib/features/products` separates the API and JSON mapping from the
+  domain repository contract, use case and Riverpod presentation layer.
+- `lib/tasks.dart` retains local task persistence via shared_preferences.
 
-The Android/iOS/Web platform projects are already included: **do not run `flutter create`**.
+The initial GET to https://dummyjson.com/products uses limit=10 and skip=0.
+Only successful pages advance skip. Results merge by ID until the server
+total is reached or a page is empty. A failed request keeps visible products
+and can be retried. Debug builds log requests through a Dio interceptor.
 
-If Android has not been set up on your machine, complete `flutter doctor` recommendations and accept Android licenses if needed. For iOS, use Xcode and CocoaPods and configure signing when running on a physical iPhone.
+## Validation
 
-## Optional local checks
-
-```bash
+```sh
 flutter analyze
 flutter test
 ```
 
-## Project structure
-
-- `lib/main.dart` — app UI, task logic and local persistence
-- `android/` — Android Gradle project and wrapper
-- `ios/` — iOS Xcode runner and CocoaPods configuration
-- `web/` — Flutter Web entrypoint
-- `test/widget_test.dart` — widget test source
-- `AGENTS.md` — instructions for future coding agents
-
-## Important
-
-The source and platform files were committed directly to GitHub. No GitHub Actions workflow, Flutter execution, build or automated test has been performed; compilation and runtime success are **not verified**. All platforms may need SDK-specific adjustments on the first local run.
+Tests use controlled responses. On a device, scroll across several pages,
+open a product, return and refresh. Disable connectivity to check retry,
+then reconnect. Check both themes, rotate the device and reopen My Tasks
+to confirm saved tasks persist.
