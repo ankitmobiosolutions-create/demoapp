@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Issue monitor · Agent Pipeline</title><style>/*STYLE*/</style></head>
+<body>
+<header><nav><b><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#5947de"/><g fill="none" stroke="white" stroke-width="2"><path d="M10 10v12m0-5c12 0 12-3 12-7"/><circle cx="10" cy="9" r="2.5"/><circle cx="10" cy="23" r="2.5"/><circle cx="22" cy="9" r="2.5"/></g></svg>Agent Pipeline</b><span class="divider"></span><select id="repos" aria-label="Repository"><option value="">Demo / atlas-web</option></select><button class="primary" id="add">＋ Add repository</button></nav></header>
+<main><div class="bar"><div><h1>Issue monitor</h1><div id="info" role="status"></div></div><div class="actions"><button id="disconnect" hidden>Disconnect</button><button id="refresh">↻ &nbsp; Refresh</button><a id="new" hidden target="_blank" rel="noopener noreferrer">New issue ↗</a></div></div>
+<div id="notice" role="alert"></div>
+<section id="metrics" aria-label="Repository summary"></section>
+<div class="panel"><div class="toolbar"><div id="tabs"><button aria-pressed="true">All</button><button>Open</button><button>Closed</button></div>
+<input id="search" type="search" placeholder="Search title, # or author" aria-label="Search issues">
+<select id="stage" aria-label="Pipeline status"><option value="">All pipeline statuses</option></select></div>
+<div class="scroll"><table><thead><tr><th>Issue</th><th>State</th><th>Pipeline</th><th>Pull request</th><th>Updated</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><span id="counter"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></footer></div>
+<p>Issue closure and PR merge are tracked separately. Select a pipeline status to inspect its GitHub run.</p></main>
+<dialog id="dialog"><form id="connect"><h2>Add repository</h2><label>GitHub repository<input id="name" required placeholder="owner/repository" autocomplete="off"></label><label>Read-only access token (private repositories)<input id="key" type="password" autocomplete="off" placeholder="Optional for public repositories"></label>
+<p>Use a fine-grained token limited to this repository with read access to Issues, Pull requests and Actions. It goes directly to api.github.com and stays in memory until you disconnect or reload.</p><div id="error" role="alert"></div><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Connect</button></div></form></dialog>
+<script>/*MODEL*/
+/*APP*/</script></body></html>

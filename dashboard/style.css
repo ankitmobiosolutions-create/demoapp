@@ -1,0 +1,299 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #1c2235;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+header,
+.panel,
+#metrics,
+dialog {
+  background: white;
+  border: 1px solid #dfe3ec;
+}
+header {
+  border-width: 0 0 1px;
+}
+main,
+nav {
+  width: min(1140px, 94%);
+  margin: auto;
+}
+nav,
+nav b,
+.bar,
+.actions,
+.toolbar,
+footer,
+#tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  min-height: 74px;
+}
+nav b {
+  font-size: 17px;
+  letter-spacing: -0.5px;
+}
+nav .primary,
+#search {
+  margin-left: auto;
+}
+.divider {
+  border-left: 1px solid #dce0e9;
+  height: 25px;
+  margin: 0 8px;
+}
+button,
+input,
+select,
+#new {
+  border: 1px solid #d9dee9;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: white;
+  color: #343c53;
+  font: inherit;
+  font-weight: 500;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:enabled,
+tbody tr:hover {
+  background: #f7f6ff;
+}
+.primary,
+#new {
+  background: #5947de;
+  color: white;
+  border-color: #5947de;
+}
+.primary:hover:enabled,
+#new:hover {
+  background: #4533b2;
+}
+.bar,
+footer {
+  justify-content: space-between;
+}
+main {
+  padding: 38px 0;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 4px;
+}
+#info,
+p,
+small,
+footer,
+th {
+  color: #667088;
+}
+p,
+small,
+footer {
+  font-size: 13px;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 26px 0;
+  padding: 21px 0;
+}
+#metrics div {
+  padding: 0 26px;
+  color: #596279;
+  border-right: 1px solid #e7eaf0;
+}
+#metrics div:last-child {
+  border: 0;
+}
+#metrics strong {
+  display: block;
+  font-size: 29px;
+  color: #20253a;
+  letter-spacing: -1px;
+}
+#metrics div:nth-child(2) strong {
+  color: #117c62;
+}
+#metrics div:nth-child(3) strong {
+  color: #5947de;
+}
+.panel,
+#metrics,
+dialog {
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #22335504;
+  overflow: hidden;
+}
+.toolbar,
+footer {
+  padding: 17px 21px;
+}
+#tabs {
+  background: #f0f2f7;
+  gap: 2px;
+  border-radius: 9px;
+  padding: 4px;
+}
+#tabs button {
+  padding: 6px 15px;
+  border: 0;
+  background: transparent;
+}
+#tabs [aria-pressed="true"] {
+  background: white;
+  color: #5141d2;
+  box-shadow: 0 1px 4px #11223324;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  min-width: 755px;
+}
+th,
+td {
+  padding: 16px 21px;
+  border-block: 1px solid #e9ecf2;
+}
+th {
+  font-size: 12px;
+  background: #fafbfd;
+  padding-block: 11px;
+}
+td:first-child {
+  width: 42%;
+  overflow-wrap: anywhere;
+}
+td small {
+  display: block;
+  margin-top: 4px;
+}
+a {
+  color: #5141d2;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+td:first-child a,
+td:first-child b {
+  color: #20253a;
+  font-weight: 600;
+}
+.badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eff1f6;
+  color: #566177;
+  white-space: nowrap;
+}
+.green {
+  background: #e1f7ed;
+  color: #076648;
+}
+.purple {
+  background: #efebff;
+  color: #5841bd;
+}
+.blue {
+  background: #e5f0ff;
+  color: #245ab1;
+}
+.red {
+  background: #ffeaed;
+  color: #b12c44;
+}
+.gold {
+  background: #fff2d5;
+  color: #875705;
+}
+dialog {
+  width: min(460px, 94%);
+  padding: 25px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #151d3966;
+}
+h2 {
+  margin: 0;
+}
+label {
+  display: block;
+  margin-top: 18px;
+}
+label input {
+  width: 100%;
+  margin-top: 6px;
+}
+dialog .actions {
+  justify-content: flex-end;
+}
+#error,
+#notice {
+  color: #a04026;
+  margin-top: 10px;
+}
+@media (max-width: 780px) {
+  nav,
+  .bar,
+  .toolbar {
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .divider {
+    display: none;
+  }
+  nav select {
+    order: 3;
+    width: 100%;
+  }
+  main {
+    padding: 8px 0;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #metrics div {
+    padding: 0 13px;
+  }
+  #search,
+  #stage {
+    width: 100%;
+  }
+  nav b {
+    font-size: 14px;
+    gap: 6px;
+  }
+  button {
+    font-size: 13px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}

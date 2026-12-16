@@ -1,0 +1,665 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>Issue monitor · Agent Pipeline</title><style>* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #f6f7fb;
+  color: #1c2235;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+}
+header,
+.panel,
+#metrics,
+dialog {
+  background: white;
+  border: 1px solid #dfe3ec;
+}
+header {
+  border-width: 0 0 1px;
+}
+main,
+nav {
+  width: min(1140px, 94%);
+  margin: auto;
+}
+nav,
+nav b,
+.bar,
+.actions,
+.toolbar,
+footer,
+#tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+nav {
+  min-height: 74px;
+}
+nav b {
+  font-size: 17px;
+  letter-spacing: -0.5px;
+}
+nav .primary,
+#search {
+  margin-left: auto;
+}
+.divider {
+  border-left: 1px solid #dce0e9;
+  height: 25px;
+  margin: 0 8px;
+}
+button,
+input,
+select,
+#new {
+  border: 1px solid #d9dee9;
+  border-radius: 8px;
+  padding: 9px 13px;
+  background: white;
+  color: #343c53;
+  font: inherit;
+  font-weight: 500;
+}
+button,
+select {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button:hover:enabled,
+tbody tr:hover {
+  background: #f7f6ff;
+}
+.primary,
+#new {
+  background: #5947de;
+  color: white;
+  border-color: #5947de;
+}
+.primary:hover:enabled,
+#new:hover {
+  background: #4533b2;
+}
+.bar,
+footer {
+  justify-content: space-between;
+}
+main {
+  padding: 38px 0;
+}
+h1 {
+  font-size: 30px;
+  letter-spacing: -1px;
+  margin: 0 0 4px;
+}
+#info,
+p,
+small,
+footer,
+th {
+  color: #667088;
+}
+p,
+small,
+footer {
+  font-size: 13px;
+}
+#metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 26px 0;
+  padding: 21px 0;
+}
+#metrics div {
+  padding: 0 26px;
+  color: #596279;
+  border-right: 1px solid #e7eaf0;
+}
+#metrics div:last-child {
+  border: 0;
+}
+#metrics strong {
+  display: block;
+  font-size: 29px;
+  color: #20253a;
+  letter-spacing: -1px;
+}
+#metrics div:nth-child(2) strong {
+  color: #117c62;
+}
+#metrics div:nth-child(3) strong {
+  color: #5947de;
+}
+.panel,
+#metrics,
+dialog {
+  border-radius: 14px;
+  box-shadow: 0 2px 4px #22335504;
+  overflow: hidden;
+}
+.toolbar,
+footer {
+  padding: 17px 21px;
+}
+#tabs {
+  background: #f0f2f7;
+  gap: 2px;
+  border-radius: 9px;
+  padding: 4px;
+}
+#tabs button {
+  padding: 6px 15px;
+  border: 0;
+  background: transparent;
+}
+#tabs [aria-pressed="true"] {
+  background: white;
+  color: #5141d2;
+  box-shadow: 0 1px 4px #11223324;
+}
+.scroll {
+  overflow: auto;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: left;
+  min-width: 755px;
+}
+th,
+td {
+  padding: 16px 21px;
+  border-block: 1px solid #e9ecf2;
+}
+th {
+  font-size: 12px;
+  background: #fafbfd;
+  padding-block: 11px;
+}
+td:first-child {
+  width: 42%;
+  overflow-wrap: anywhere;
+}
+td small {
+  display: block;
+  margin-top: 4px;
+}
+a {
+  color: #5141d2;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+td:first-child a,
+td:first-child b {
+  color: #20253a;
+  font-weight: 600;
+}
+.badge {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #eff1f6;
+  color: #566177;
+  white-space: nowrap;
+}
+.green {
+  background: #e1f7ed;
+  color: #076648;
+}
+.purple {
+  background: #efebff;
+  color: #5841bd;
+}
+.blue {
+  background: #e5f0ff;
+  color: #245ab1;
+}
+.red {
+  background: #ffeaed;
+  color: #b12c44;
+}
+.gold {
+  background: #fff2d5;
+  color: #875705;
+}
+dialog {
+  width: min(460px, 94%);
+  padding: 25px;
+  overflow: auto;
+}
+dialog::backdrop {
+  background: #151d3966;
+}
+h2 {
+  margin: 0;
+}
+label {
+  display: block;
+  margin-top: 18px;
+}
+label input {
+  width: 100%;
+  margin-top: 6px;
+}
+dialog .actions {
+  justify-content: flex-end;
+}
+#error,
+#notice {
+  color: #a04026;
+  margin-top: 10px;
+}
+@media (max-width: 780px) {
+  nav,
+  .bar,
+  .toolbar {
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  .divider {
+    display: none;
+  }
+  nav select {
+    order: 3;
+    width: 100%;
+  }
+  main {
+    padding: 8px 0;
+  }
+  #metrics {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  #metrics div {
+    padding: 0 13px;
+  }
+  #search,
+  #stage {
+    width: 100%;
+  }
+  nav b {
+    font-size: 14px;
+    gap: 6px;
+  }
+  button {
+    font-size: 13px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+}
+</style></head>
+<body>
+<header><nav><b><svg viewBox="0 0 32 32" width="32" height="32"><rect width="32" height="32" rx="9" fill="#5947de"/><g fill="none" stroke="white" stroke-width="2"><path d="M10 10v12m0-5c12 0 12-3 12-7"/><circle cx="10" cy="9" r="2.5"/><circle cx="10" cy="23" r="2.5"/><circle cx="22" cy="9" r="2.5"/></g></svg>Agent Pipeline</b><span class="divider"></span><select id="repos" aria-label="Repository"><option value="">Demo / atlas-web</option></select><button class="primary" id="add">＋ Add repository</button></nav></header>
+<main><div class="bar"><div><h1>Issue monitor</h1><div id="info" role="status"></div></div><div class="actions"><button id="disconnect" hidden>Disconnect</button><button id="refresh">↻ &nbsp; Refresh</button><a id="new" hidden target="_blank" rel="noopener noreferrer">New issue ↗</a></div></div>
+<div id="notice" role="alert"></div>
+<section id="metrics" aria-label="Repository summary"></section>
+<div class="panel"><div class="toolbar"><div id="tabs"><button aria-pressed="true">All</button><button>Open</button><button>Closed</button></div>
+<input id="search" type="search" placeholder="Search title, # or author" aria-label="Search issues">
+<select id="stage" aria-label="Pipeline status"><option value="">All pipeline statuses</option></select></div>
+<div class="scroll"><table><thead><tr><th>Issue</th><th>State</th><th>Pipeline</th><th>Pull request</th><th>Updated</th></tr></thead><tbody id="rows"></tbody></table></div>
+<footer><span id="counter"></span><div><button id="prev">Previous</button> <button id="next">Next</button></div></footer></div>
+<p>Issue closure and PR merge are tracked separately. Select a pipeline status to inspect its GitHub run.</p></main>
+<dialog id="dialog"><form id="connect"><h2>Add repository</h2><label>GitHub repository<input id="name" required placeholder="owner/repository" autocomplete="off"></label><label>Read-only access token (private repositories)<input id="key" type="password" autocomplete="off" placeholder="Optional for public repositories"></label>
+<p>Use a fine-grained token limited to this repository with read access to Issues, Pull requests and Actions. It goes directly to api.github.com and stays in memory until you disconnect or reload.</p><div id="error" role="alert"></div><div class="actions"><button type="button" id="cancel">Cancel</button><button class="primary" id="submit">Connect</button></div></form></dialog>
+<script>function repository(value) {
+  const name = value
+    .trim()
+    .replace(/^https:\/\/github\.com\//i, "")
+    .replace(/\/$/, "")
+    .replace(/\.git$/i, "");
+  if (
+    !/^[A-Za-z0-9-]+\/[A-Za-z0-9_.-]+$/.test(name) ||
+    [".", ".."].includes(name.split("/")[1])
+  )
+    throw Error("Use owner/repository or a github.com repository URL.");
+  return name;
+}
+
+async function pages(get, endpoint, field) {
+  const rows = [];
+  for (let page = 1; ; page++) {
+    const result = await get(
+      endpoint +
+        (endpoint.includes("?") ? "&" : "?") +
+        "per_page=100&page=" +
+        page,
+    );
+    const batch = field ? result[field] : result;
+    rows.push(...batch);
+    if (batch.length < 100) return rows;
+  }
+}
+
+function assemble(issues, prs, runs, available) {
+  const latest = new Map();
+  for (const run of runs) {
+    const match = /^Issue(?: or PR)? #(\d+) · /.exec(run.display_title);
+    if (!match || run.conclusion === "skipped") continue;
+    const id = Number(match[1]);
+    if (!latest.has(id) || latest.get(id).id < run.id) latest.set(id, run);
+  }
+  const linked = new Map();
+  for (const pr of prs) {
+    const match = /^agent\/(\d+)\/(\d+)$/.exec(pr.head.ref);
+    if (
+      !match ||
+      pr.user?.login !== "github-actions[bot]" ||
+      pr.head.repo?.full_name !== pr.base.repo.full_name
+    )
+      continue;
+    const id = Number(match[1]),
+      runId = Number(match[2]);
+    if (!linked.has(id) || linked.get(id).runId < runId)
+      linked.set(id, { pr, runId });
+  }
+  return issues
+    .filter((i) => !i.pull_request)
+    .map((i) => {
+      const run = latest.get(i.number),
+        link = linked.get(i.number);
+      const pr = link && (!run || link.runId === run.id) ? link.pr : null;
+      let status = available ? "No run" : "Unavailable";
+      if (pr?.merged_at) status = "Merged";
+      else if (pr?.state === "closed") status = "PR closed";
+      else if (run && run.status !== "completed")
+        status =
+          run.status !== "in_progress"
+            ? "Queued"
+            : pr
+              ? "Reviewing"
+              : "Running";
+      else if (run?.conclusion === "success")
+        status = pr ? "Awaiting approval" : "Run passed";
+      else if (run)
+        status = run.conclusion === "cancelled" ? "Cancelled" : "Failed";
+      else if (pr) status = "PR open";
+      return { ...i, pr: pr?.number, run: run?.id, status };
+    });
+}
+
+const $ = (id) => document.getElementById(id);
+const demo = [
+  ["Preserve filters when switching projects", "maya", "Running"],
+  ["Add keyboard navigation to the command menu", "leo", "Awaiting approval"],
+  ["Update account preferences layout", "ana", "Merged"],
+  ["Handle expired upload links", "leo", "Failed"],
+  ["Improve mobile navigation spacing", "maya", "No run"],
+  ["Add timezone support to reports", "sam", "Reviewing"],
+  ["Document webhook retries", "ana", "Merged"],
+].map(([title, login, status], index) => ({
+  title,
+  user: { login },
+  status,
+  number: 182 - index,
+  state: [0, 3, 4].includes(index) ? "open" : "closed",
+  pr: [1, 2, 5, 6].includes(index) ? 196 - index : null,
+  updated_at: new Date(Date.now() - (index + 1) ** 2 * 3600000).toISOString(),
+}));
+const connections = new Map();
+let active = "",
+  issues = demo,
+  filter = "All",
+  page = 0,
+  sequence = 0;
+const size = 20;
+function element(tag, text, css = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = css;
+  return node;
+}
+function link(text, path, css = "") {
+  const a = element(active ? "a" : "b", text, css);
+  if (active) {
+    a.href = "https://github.com/" + active + "/" + path;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  }
+  return a;
+}
+function badge(value, id) {
+  const colors = {
+    Open: "green",
+    Closed: "purple",
+    Running: "blue",
+    Reviewing: "blue",
+    Queued: "blue",
+    Failed: "red",
+    Merged: "purple",
+    "Awaiting approval": "gold",
+  };
+  const css = "badge " + (colors[value] || "");
+  return id
+    ? link(value, "actions/runs/" + id, css)
+    : element("span", value, css);
+}
+function render() {
+  const query = $("search").value.trim().toLowerCase();
+  const filtered = issues.filter(
+    (i) =>
+      (filter === "All" || i.state === filter.toLowerCase()) &&
+      (!$("stage").value || i.status === $("stage").value) &&
+      ("#" + i.number + " " + i.title + " @" + i.user?.login)
+        .toLowerCase()
+        .includes(query),
+  );
+  const start = page * size;
+  $("rows").replaceChildren();
+  for (const i of filtered.slice(start, start + size)) {
+    const row = $("rows").insertRow();
+    row
+      .insertCell()
+      .append(
+        link(i.title, "issues/" + i.number),
+        element(
+          "small",
+          "#" + i.number + " · @" + (i.user?.login || "deleted"),
+        ),
+      );
+    row.insertCell().append(badge(i.state === "open" ? "Open" : "Closed"));
+    row.insertCell().append(badge(i.status, i.run));
+    row.insertCell().append(i.pr ? link("#" + i.pr, "pull/" + i.pr) : "—");
+    row.insertCell().textContent = new Date(i.updated_at).toLocaleDateString(
+      undefined,
+      { month: "short", day: "numeric", year: "numeric" },
+    );
+  }
+  if (!filtered.length) {
+    const cell = $("rows").insertRow().insertCell();
+    cell.colSpan = 5;
+    cell.textContent = issues.length
+      ? "No issues match these filters."
+      : "No issues yet. Create one on GitHub to get started.";
+  }
+  $("counter").textContent = filtered.length
+    ? start +
+      1 +
+      "–" +
+      Math.min(filtered.length, start + size) +
+      " of " +
+      filtered.length +
+      " issues"
+    : "0 issues";
+  $("prev").disabled = !page;
+  $("next").disabled = start + size >= filtered.length;
+}
+function update(info, warning = "") {
+  $("info").textContent = info;
+  $("notice").textContent = warning;
+  $("repos").value = active;
+  $("disconnect").hidden = $("new").hidden = !active;
+  $("new").href = "https://github.com/" + active + "/issues/new/choose";
+  $("metrics").replaceChildren();
+  const open = issues.filter((i) => i.state === "open").length;
+  for (const [label, count] of [
+    ["Total issues", issues.length],
+    ["Open", open],
+    ["Closed", issues.length - open],
+    [
+      "Active runs",
+      issues.filter((i) =>
+        ["Running", "Reviewing", "Queued"].includes(i.status),
+      ).length,
+    ],
+  ]) {
+    const card = element("div", label);
+    card.append(element("strong", count));
+    $("metrics").append(card);
+  }
+  const previous = $("stage").value;
+  $("stage").replaceChildren(new Option("All pipeline statuses", ""));
+  for (const status of [...new Set(issues.map((i) => i.status))].sort())
+    $("stage").add(new Option(status, status));
+  if (issues.some((i) => i.status === previous)) $("stage").value = previous;
+  page = 0;
+  render();
+}
+function resetFilters() {
+  $("search").value = "";
+  $("stage").value = "";
+  filter = "All";
+  for (const b of $("tabs").children)
+    b.setAttribute("aria-pressed", b.textContent === filter);
+}
+function showDemo() {
+  $("submit").disabled = false;
+  sequence++;
+  active = "";
+  issues = demo;
+  resetFilters();
+  update("Demo data · Add a repository to view live GitHub issues.");
+}
+async function load(repo, token) {
+  if (!repo) return showDemo();
+  const request = ++sequence;
+  $("info").textContent = "Loading " + repo + "…";
+  $("submit").disabled = true;
+  $("error").textContent = "";
+  async function get(path) {
+    const headers = { Accept: "application/vnd.github+json" };
+    if (token) headers.Authorization = "Bearer " + token;
+    const response = await fetch(
+      "https://api.github.com/repos/" + repo + "/" + path,
+      { headers, redirect: "error", cache: "no-store", credentials: "omit" },
+    );
+    if (!response.ok)
+      throw Error(
+        {
+          401: "GitHub rejected the token.",
+          403: "Check permissions or the GitHub API rate limit.",
+          404: "Repository not found or access denied.",
+        }[response.status] || "GitHub returned " + response.status,
+      );
+    return response.json();
+  }
+  try {
+    const data = await pages(
+      get,
+      "issues?state=all&sort=updated&direction=desc",
+    );
+    const [prs, runs] = await Promise.allSettled([
+      pages(get, "pulls?state=all"),
+      pages(get, "actions/workflows/agent.yml/runs", "workflow_runs"),
+    ]);
+    if (request !== sequence) return;
+    const warnings = [];
+    if (!prs.value)
+      warnings.push("PR data unavailable. Check Pull requests access.");
+    if (!runs.value)
+      warnings.push(
+        "Run data unavailable. Check Actions access and agent.yml.",
+      );
+    if (active !== repo) resetFilters();
+    issues = assemble(data, prs.value || [], runs.value || [], !!runs.value);
+    if (!connections.has(repo)) $("repos").add(new Option(repo, repo));
+    connections.set(repo, token);
+    active = repo;
+    if ($("dialog").open) $("dialog").close("connected");
+    update(
+      repo + " · Updated " + new Date().toLocaleTimeString(),
+      warnings.join(" "),
+    );
+  } catch (e) {
+    if (request !== sequence) return;
+    $("repos").value = active;
+    $("info").textContent = active
+      ? active + " · Previous results"
+      : "Demo data";
+    $($("dialog").open ? "error" : "notice").textContent = e.message;
+  } finally {
+    if (request === sequence) $("submit").disabled = false;
+  }
+}
+$("add").onclick = () => {
+  $("error").textContent = "";
+  $("dialog").returnValue = "";
+  $("dialog").showModal();
+};
+$("cancel").onclick = () => $("dialog").close();
+$("dialog").onclose = () => {
+  sequence++;
+  $("submit").disabled = false;
+  $("connect").reset();
+  if ($("dialog").returnValue === "connected") return;
+  $("info").textContent = active
+    ? active + " · GitHub issues"
+    : "Demo data · Add a repository to view live GitHub issues.";
+};
+$("connect").onsubmit = (e) => {
+  e.preventDefault();
+  try {
+    const repo = repository($("name").value);
+    const token = $("key").value.trim();
+    $("key").value = "";
+    load(repo, token);
+  } catch (error) {
+    $("error").textContent = error.message;
+  }
+};
+$("repos").onchange = (e) =>
+  load(e.target.value, connections.get(e.target.value));
+$("disconnect").onclick = () => {
+  connections.delete(active);
+  for (const option of $("repos").options)
+    if (option.value === active) {
+      option.remove();
+      break;
+    }
+  showDemo();
+};
+$("refresh").onclick = () => load(active, connections.get(active));
+$("tabs").onclick = (e) => {
+  if (e.target.tagName !== "BUTTON") return;
+  filter = e.target.textContent;
+  for (const b of $("tabs").children)
+    b.setAttribute("aria-pressed", b === e.target);
+  page = 0;
+  render();
+};
+$("stage").onchange = $("search").oninput = () => {
+  page = 0;
+  render();
+};
+$("next").onclick = () => {
+  page++;
+  render();
+};
+$("prev").onclick = () => {
+  page--;
+  render();
+};
+showDemo();
+</script></body></html>
