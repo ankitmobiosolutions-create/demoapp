@@ -1,0 +1,21 @@
+name: Check Codex configuration
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Check required settings without calling OpenAI
+        env:
+          HAS_KEY: ${{ secrets.OPENAI_API_KEY != '' }}
+          TEST_COMMAND: ${{ vars.TEST_COMMAND }}
+          HAS_APP_ID: ${{ vars.MERGE_APP_ID != '' }}
+        run: |
+          python3 -m agent_pipeline.config
+          test "$HAS_APP_ID" = true || { echo "::error::Set MERGE_APP_ID"; exit 1; }
+          echo 'Key present, test command selected and app ID present. Check app installation, environment key, billing and branch rules separately.' >> "$GITHUB_STEP_SUMMARY"

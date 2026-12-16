@@ -1,0 +1,23 @@
+name: Pipeline tests
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - run: python3 -B -m unittest -v test_agent test_publish test_pipeline
+      - name: Verify Python style
+        run: |
+          python3 -m pip install ruff==0.17.7
+          ruff check .
+          ruff format --check .
+      - name: Test dashboard and verify the distributed page
+        run: |
+          node --test dashboard/model.test.cjs
+          node --check dashboard/app.js
+          python3 dashboard/build.py
+          git diff --exit-code -- dashboard.html
